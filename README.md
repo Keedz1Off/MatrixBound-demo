@@ -2,6 +2,8 @@
 
 I’m Stefan Somin. I use MatrixBound to test security rules in APIs and AI-agent tools.
 
+> **Full pipeline walkthrough.** I show the full MatrixBound implementation only in a live interview to protect my original work.
+
 ## Start with FastMCP
 
 Follow one rule from the matrix to two Python tests and their CI output. [Run the demo](https://github.com/Keedz1Off/fastmcp-case-demo#run-it) · [Read the matrix](https://github.com/Keedz1Off/fastmcp-case-demo/blob/main/MATRIX.md) · [See the CI runs](https://github.com/Keedz1Off/fastmcp-case-demo/actions/workflows/checks.yml)
