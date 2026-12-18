@@ -1,25 +1,35 @@
 # MatrixBound Demo
 
-MatrixBound is Stefan Somin's approach to testing security rules in APIs and AI agents. These case studies show the expected behavior, what was observed, and how far the result applies.
-
-```mermaid
-flowchart LR
-    R["Security rule"] --> C["Test case"]
-    C --> O["Observed response and effect"]
-    O --> V["Result"]
-```
+I’m Stefan Somin. I use MatrixBound to test security rules for APIs and AI-agent tools.
 
 ## Start with FastMCP
 
-When a server rejects a tool call, the client should receive an error. In the recorded comparison, the original client was still waiting at the two-second cutoff. With the proposed upstream fix, it received the expected error within that window.
+The server checks read permission before running a tool. A reader gets a note and the tool runs once. A guest gets an error and the tool runs zero times.
 
-[Read the FastMCP case](https://github.com/Keedz1Off/fastmcp-case-demo)
+[Run the demo](https://github.com/Keedz1Off/fastmcp-case-demo) · [Read the Python tests](https://github.com/Keedz1Off/fastmcp-case-demo/blob/main/test_demo.py) · [See the passing CI run](https://github.com/Keedz1Off/fastmcp-case-demo/actions/runs/50319572222)
+
+## Workflow
+
+```mermaid
+flowchart LR
+    Rule["Security rule"] --> Cases["Allowed and denied cases"]
+    Cases --> Tests["Run tests"]
+    Tests --> Effects["Check response and effects"]
+    Effects --> Result["Record the result"]
+```
+
+I define what the client should receive and which actions the application may take. The test checks both.
 
 ## Case studies
 
-- [Browser Use](https://github.com/Keedz1Off/browser-use-case-demo) — a reported navigation block compared with independent network evidence.
-- [LangGraph integration](https://github.com/Keedz1Off/langgraph-integration-demo) — access and state consistency in a synthetic host application.
-- [Learn with GenAI](https://github.com/Keedz1Off/genai-lifecycle-demo) — resource cleanup after request failures.
-- [FastAPI mutation benchmark](https://github.com/Keedz1Off/fastapi-mutation-demo) — how a regression suite responded to five deliberate faults.
+- **FastMCP / MCP Python SDK.** I compared the original SDK with an upstream proposal. The original client was still waiting at the two-second cutoff. The proposal delivered the expected error within that window. [FastMCP case study](https://github.com/Keedz1Off/fastmcp-case-demo#case-study)
+- **Browser Use.** I compared a browser tool's reported navigation block with the request log from a receiver I controlled. [Browser Use case study](https://github.com/Keedz1Off/browser-use-case-demo)
+- **LangGraph integration.** Checks found three state consistency failures in a synthetic host application. [LangGraph case study](https://github.com/Keedz1Off/langgraph-integration-demo)
+- **Learn with GenAI.** The application retained resources after failures. I used nine regression tests to check a local cleanup change. [Resource lifecycle case study](https://github.com/Keedz1Off/genai-lifecycle-demo)
+- **FastAPI.** Ten baseline tests passed. The same suite detected all five deliberately seeded faults in the test app. [Mutation benchmark](https://github.com/Keedz1Off/fastapi-mutation-demo)
 
-The boundary-matrix presentation was influenced by [Sera5imSec's EKS reference](https://github.com/Sera5imSec/eks-boundary-matrix-ci).
+[GitHub profile](https://github.com/Keedz1Off) · [Email](mailto:keedzyone@gmail.com)
+
+## Credits
+
+The boundary-matrix presentation was influenced by Sera5imSec's EKS reference. [EKS boundary matrix](https://github.com/Sera5imSec/eks-boundary-matrix-ci)
